@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Real k8s Secret manifest — holds live credentials. Use secret.example.yaml as the template.
 kubernetes/secret/secret.yaml
+
+# pnpm is the package manager (see packageManager); the Expo app in mobile/ keeps its own npm lockfile
+/package-lock.json
