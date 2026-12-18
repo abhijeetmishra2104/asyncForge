@@ -1,11 +1,9 @@
-import { defineConfig } from "@prisma/config";
+import { defineConfig } from "prisma/config";
 import * as dotenv from "dotenv";
 
-// Load environment variables from the .env file
+// Prisma does not load .env itself when a config file is present.
 dotenv.config();
 
-export default defineConfig({
-  datasource: {
-    url: process.env.DATABASE_URL,
-  },
-});
+// The connection URL stays in prisma/schema.prisma (`url = env("DATABASE_URL")`),
+// which is where Prisma 6 reads it from.
+export default defineConfig({});
